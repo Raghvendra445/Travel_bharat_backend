@@ -11,8 +11,8 @@ const startServer = async () => {
     );
   }
 
-  const server = app.listen(env.port, '127.0.0.1', () => {
-    console.log(`[TravelBharat] Server running in ${env.nodeEnv} mode at http://127.0.0.1:${env.port}`);
+  const server = app.listen(env.port, '0.0.0.0', () => {
+    console.log(`[TravelBharat] Server running in ${env.nodeEnv} mode on port ${env.port}`);
   });
 
   const shutdown = (signal) => {

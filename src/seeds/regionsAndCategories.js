@@ -1,11 +1,19 @@
 import crypto from 'crypto';
 
-// Deterministic optimized Wikimedia Commons 960px CDN URL (fast ~150KB thumbnails, zero 302 redirects)
+// Snap to Wikimedia Commons' official allowed thumbnail step sizes to avoid HTTP 400 errors
+const normalizeWmWidth = (width = 960) => {
+  if (width <= 500) return 500;
+  if (width <= 960) return 960;
+  return 1280;
+};
+
+// Deterministic optimized Wikimedia Commons CDN URL (official step widths, zero 302 redirects)
 export const wm = (filename, width = 960) => {
   const normalized = filename.replace(/ /g, '_');
   const hash = crypto.createHash('md5').update(normalized).digest('hex');
   const enc = encodeURIComponent(normalized);
-  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${enc}/${width}px-${enc}`;
+  const stepWidth = normalizeWmWidth(width);
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${enc}/${stepWidth}px-${enc}`;
 };
 
 export const REGIONS_DATA = [
